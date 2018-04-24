@@ -2,6 +2,7 @@
 * [Start here!](Home)
 * [[Installation and Setup]]
 * [[Configuring Repositories]]
+* [[FAQ]]
 ## Use it
 * [[Basic Usage]]
 * [[Categories]]
