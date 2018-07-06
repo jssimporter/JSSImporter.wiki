@@ -10,12 +10,14 @@ Prior to using the JSSImporter, You will need to add some preferences to your Au
 	- It is recommended to create a user named something like "AutoPkg". It will need Create, Read, and Update privileges on:
 		- Categories
 		- Computer Extension Attributes
-		- Computer Groups
+		- Smart Computer Groups
+		- Static Computer Groups
 		- Distribution Points (only needs "Read")
 		- Packages
 		- Policies
 		- Scripts
-	- This all goes down at "System Settings => JSS User Accounts & Groups"
+	- This all goes down at "System Settings => JSS User Accounts & Groups". 
+        - See note at the bottom of this page about adding the account using the API.
 - Your distribution points.
 
 ### Example: Adding basic preferences.
@@ -46,3 +48,64 @@ In addition the URL, user, and password preferences, there are a few others you 
 
 ## A note on passwords
 These instructions walk you through setting preferences through bash commandline tools (PlistBuddy, defaults). JSSImporter is written in Python. JSSImporter is often used in AutoPkgr which adds Objective-C to the mix. And the templates are all XML. Each of these languages has reserved characters, some of which may be in your API user's or distribution point's password. If you are having weird issues with authentication errors, even though you *know* you are typing the password in correctly to `defaults`/AutoPkgr/etc, please sidestep the issue entirely and create a password that is truly secure and try again. "Special characters" do not automatically create password complexity. Just randomly generate a very long alphanumeric password and you'll be golden. You won't be typing it in pretty much ever, so the length is not going to be a nuisance, compared to the anxiety attacks you may experience trying to figure out the intracies of encoding and decoding passwords back and forth through all of these different languages. This is not to say that JSSImporter doesn't do its best job trying to handle these correctly; but rather that there are enough FAQ password issues that it makes sense to just call it out and spare yourself the mysterious issues introduced when bash expands the `!` or `$` in your password to something *mysterious*.
+
+## Creating the AutoPkg account using the API
+You can create the user account using the API. The required template is as follows:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<account>
+  <name>AutoPkg</name>
+  <password>%JSS_AUTOPKG_PASSWORD%</password>
+  <directory_user>false</directory_user>
+  <full_name>AutoPkg JSSImporter</full_name>
+  <email>%EMAIL_ADDRESS%</email>
+  <email_address>%EMAIL_ADDRESS%</email_address>
+  <enabled>Enabled</enabled>
+  <force_password_change>false</force_password_change>
+  <access_level>Full Access</access_level>
+  <privilege_set>Custom</privilege_set>
+  <privileges>
+    <jss_objects>
+      <privilege/>
+      <privilege>Create Categories</privilege>
+      <privilege>Read Categories</privilege>
+      <privilege>Update Categories</privilege>
+      <privilege>Create Computer Extension Attributes</privilege>
+      <privilege>Read Computer Extension Attributes</privilege>
+      <privilege>Update Computer Extension Attributes</privilege>
+      <privilege>Read Distribution Points</privilege>
+      <privilege>Create Packages</privilege>
+      <privilege>Read Packages</privilege>
+      <privilege>Update Packages</privilege>
+      <privilege>Create Policies</privilege>
+      <privilege>Read Policies</privilege>
+      <privilege>Update Policies</privilege>
+      <privilege>Create Scripts</privilege>
+      <privilege>Read Scripts</privilege>
+      <privilege>Update Scripts</privilege>
+      <privilege>Create Smart Computer Groups</privilege>
+      <privilege>Read Smart Computer Groups</privilege>
+      <privilege>Update Smart Computer Groups</privilege>
+      <privilege>Create Static Computer Groups</privilege>
+      <privilege>Read Static Computer Groups</privilege>
+      <privilege>Update Static Computer Groups</privilege>
+    </jss_objects>
+    <jss_settings/>
+    <jss_actions/>
+    <recon/>
+    <casper_admin/>
+    <casper_remote/>
+    <casper_imaging/>
+  </privileges>
+</account>
+```
+Substitute the values for `%JSS_AUTOPKG_PASSWORD%` and `%EMAIL_ADDRESS%` with real values. 
+
+To upload the XML template and create the user from the terminal, use the following command:
+```
+curl -s -k -i -H "Content-Type: application/xml" \
+   -d @"%PATH_TO_ABOVE_XML_TEMPLATE%" \
+   --user "%JSSADMINUSER%:%JSSADMINPWD%" \
+   "%JSS_URL%/JSSResource/accounts/userid/0"
+```
+Substitute the values for `%PATH_TO_ABOVE_XML_TEMPLATE%`, `%JSSADMINUSER%`, `%JSSADMINPWD%` and `%JSS_URL%` with real values. 
