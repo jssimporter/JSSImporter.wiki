@@ -19,7 +19,7 @@ Prior to using the JSSImporter, You will need to add some preferences to your Au
 
 ## Creating an API user
 
-If you haven't done so already, you'll need to create a service account with which JSSImporter will interact with the API. It is recommended to create a user named something like "AutoPkg", which you can do in the Jamf Pro admin interface in *Management Settings > Users and Groups*. 
+If you haven't done so already, you'll need to create a service account with which JSSImporter will interact with the API. It is recommended to create a user named something like "AutoPkg", which you can do in the Jamf Pro admin interface in **Management Settings > Users and Groups**. 
 
 The user will need Create, Read, and Update privileges on the following:
 - Categories
