@@ -1,4 +1,4 @@
-The *JSSImporter* processor adds the ability for AutoPkg to upload packages to a Jamf Pro distribution point, and  create scripts, extension attributes, computer groups and policies in a Jamf Pro server (the server formerly known as "JSS"), allowing you to fully-automate your software *testing* workflow. 
+The **JSSImporter** processor adds the ability for AutoPkg to upload packages to a Jamf Pro distribution point, and  create scripts, extension attributes, computer groups and policies in a Jamf Pro server (the server formerly known as "JSS"), allowing you to fully-automate your software **testing** workflow. 
 
 This project began from Allister Banks' original [jss-autopkg-addon project](https://github.com/arubdesu/jss-autopkg-addon), but has since diverged ~~considerably~~ completely to add greater customization options while maintaining the existing functionality. 
 
