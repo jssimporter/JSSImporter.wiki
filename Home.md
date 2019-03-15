@@ -32,7 +32,7 @@ A `SmartGroupTemplate.xml` file tells JSSImporter to create or update a smart gr
 - the version does not match the newest version that AutoPkg found
 - the computer is a member of a group called `Testing` (which is created and maintained manually by the Jamf admin)
 
-The standard `SmartGroupTemplate.xml` file is available in the `example_templates` folder of the JSSImporter repo. Note that this needs to be copied into your AutoPkg's RECIPE_OVERRIDE_DIRS folder before running any `.jss` recipe. We recommend copying it into your `RecipeOverrides` folder.
+The standard `SmartGroupTemplate.xml` file is available in the `example_templates` folder of the JSSImporter repo. Note that this needs to be available to AutoPkg before running any `.jss` recipe. We recommend copying it into your `RecipeOverrides` folder.
 
 No groups other than the smart group mentioned above are created or modified.
 
@@ -45,7 +45,7 @@ No groups other than the smart group mentioned above are created or modified.
     - category is `Testing`. This groups policies together under the `Testing` category on the Policies page of the Jamf Pro web interface to separate and distinguish them from other policies. If the `Testing` category doesn't exist, it will be created.
     - has an execution frequency of "Ongoing" to allow multiple runs should tests fail. However, following a successful installation, the Self Service policy performs a recon run, which will drop the computer out of the smart group, thus preventing further executions until the next update is made available. This also enables reuse of the same policy without needing to "Flush All" the policy logs.
 
-The standard `PolicyTemplate.xml` file is available in the `example_templates` folder of the JSSImporter repo. Note that this needs to be copied into your AutoPkg's RECIPE_OVERRIDE_DIRS folder before running any `.jss` recipe. We recommend copying it into your `RecipeOverrides` folder.
+The standard `PolicyTemplate.xml` file is available in the `example_templates` folder of the JSSImporter repo. Note that this needs to be available to AutoPkg before running any `.jss` recipe. We recommend copying it into your `RecipeOverrides` folder.
 
 Icon files also need to be copied to the `RecipeOverrides` folder.
 
