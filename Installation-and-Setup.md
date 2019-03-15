@@ -1,6 +1,6 @@
 Installation
 ============
-To install the latest production release of JSSImporter, download the latest package installer from the [Releases](../../releases) section. This will add the `JSSImporter.py` processor to the `/Library/AutoPkg/autopkglib` folder, and the `python-jss` package to `/Library/Application Support/JSSImporter`.
+To install the latest production release of JSSImporter, download the latest package installer from the [Releases](../../releases) section of the JSSImporter repo. This will add the `JSSImporter.py` processor to the `/Library/AutoPkg/autopkglib` folder, and the `python-jss` package to `/Library/Application Support/JSSImporter`.
 
 ## Note
 Earlier versions of JSSImporter did not bundle `python-jss` into the package. 
@@ -14,8 +14,8 @@ Setup
 =====
 Prior to using the JSSImporter, You will need to add some preferences to your AutoPkg preferences file:
 - The URL to your JSS
-- The username and password of an API privileged user
-- Your distribution points
+- The username and password of an [API privileged user](see below)
+- Your [distribution points](../Configuring-Repositories)
 
 ## Creating an API user
 
@@ -45,22 +45,26 @@ defaults write com.github.autopkg API_PASSWORD apiPassword
 
 If your JSS uses a self-signed certificate, please consider switching to a real certificate. Please.
 
-The bundled `python-jss` uses the python [requests](http://python-requests.org/) module by default, or curl if it is not available on the system. You can investigate adding the self-signed certificate to a `curl.rc` file for the user account autopkg is using. 
+The bundled `python-jss` uses the python [requests](http://python-requests.org/) module by default, or `curl` if it is not available on the system. You can investigate adding the self-signed certificate to a `curl.rc` file for the user account autopkg is using. 
 
 For the non-security-minded admin, if you are testing or are running with scissors in YOLO mode, you can disable certificate verification by using the following preference:
 
 ```
-defaults write com.github.autopkg JSS_VERIFY_SSL -bool false
+defaults write com.github.autopkg JSS_VERIFY_SSL -bool False
 ```
 
-This value defaults to true, because you should want to verify both where you're uploading to and that what you upload isn't harmed in transit. It's worth it before you push this to an installer that runs as root on all the computers you manage.
+This value defaults to `True`, because you should want to verify both where you're uploading to and that what you upload isn't harmed in transit. It's worth it before you push this to an installer that runs as root on all the computers you manage.
 
 ## Additional Preferences
 
 In addition to the URL, user, password and SSL preferences, there are a few others you may want to use.
 
-- `JSS_SUPPRESS_WARNINGS`: Boolean. Determines whether to suppress urllib3 warnings *when* you are using python requests as the request handler. This has no effect on curl. If you choose not to verify SSL with JSS_VERIFY_SSL, urllib3 throws warnings for each of the numerous requests JSSImporter makes. If you would like to see them, set to `False`. Defaults to `True`.
+- `JSS_SUPPRESS_WARNINGS`: Boolean. Determines whether to suppress `urllib3` warnings *when* you are using python requests as the request handler. This has no effect on curl. If you choose not to verify SSL with `JSS_VERIFY_SSL`, `urllib3` throws warnings for each of the numerous requests JSSImporter makes. If you would like to see them, set to `False`. Defaults to `True`.
 
 ## A note on passwords
 
-These instructions walk you through setting preferences through bash command-line tools (PlistBuddy, defaults). JSSImporter is written in Python. JSSImporter is often used in AutoPkgr which adds Objective-C to the mix. And the templates are all XML. Each of these languages has reserved characters, some of which may be in your API user's or distribution point's password. If you are having weird issues with authentication errors, even though you *know* you are typing the password in correctly to `defaults`/AutoPkgr/etc, please side-step the issue entirely and create a password that is truly secure and try again. "Special characters" do not automatically create password complexity. Just randomly generate a very long alphanumeric password and you'll be golden. You won't be typing it in pretty much ever, so the length is not going to be a nuisance, compared to the anxiety attacks you may experience trying to figure out the intracies of encoding and decoding passwords back and forth through all of these different languages. This is not to say that JSSImporter doesn't do its best job trying to handle these correctly; but rather that there are enough FAQ password issues that it makes sense to just call it out and spare yourself the mysterious issues introduced when bash expands the `!` or `$` in your password to something *mysterious*.
+These instructions walk you through setting preferences through bash command-line tools (PlistBuddy, defaults). JSSImporter is written in Python. JSSImporter is often used in AutoPkgr which adds Objective-C to the mix. And the templates are all XML. Each of these languages has reserved characters, some of which may be in your API user's or distribution point's password. 
+
+If you are having weird issues with authentication errors, even though you *know* you are typing the password in correctly to `defaults`/AutoPkgr/etc, please side-step the issue entirely and create a password that is truly secure and try again. "Special characters" do not automatically create password complexity. Just randomly generate a very long alphanumeric password and you'll be golden. You won't be typing it in pretty much ever, so the length is not going to be a nuisance, compared to the anxiety attacks you may experience trying to figure out the intracies of encoding and decoding passwords back and forth through all of these different languages. 
+
+This is not to say that JSSImporter doesn't do its best job trying to handle these correctly; but rather that there are enough FAQ password issues that it makes sense to just call it out and spare yourself the mysterious issues introduced when bash expands the `!` or `$` in your password to something *mysterious*.
