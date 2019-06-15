@@ -4,26 +4,46 @@
 
 ## Developer Setup
 
-If you want to hack on the code, you will need to fork & clone the project. An easy way to work is to symlink JSSImporter.py into your autopkglib folder (i.e. `ln -sf /Library/AutoPkg/autopkglib/JSSImporter.py <this_repos_dir>`). If you are using a different python-jss release, replace the copy in /Library/Application Support/JSSImporter.
+If you want to hack on the code, you will need to fork & clone the project. An easy way to work is to symlink the local copy of `JSSImporter.py` that is in your fork into your `autopkglib` folder (i.e. `ln -sf /Library/AutoPkg/autopkglib/JSSImporter.py <this_repos_dir>`). If you are using a different python-jss release, replace the copy in `/Library/Application Support/JSSImporter`.
 
-If you want to build JSSImporter packages, you will need the following dependencies:
+If you want to build JSSImporter packages, we provide a `makefile` in the root of the repo. The build process is as follows:
 
-- [The Luggage](https://github.com/unixorn/luggage)
-- A copy of the python-jss you intend to package, placed in the JSSImporter repo folder 
-	- e.g. put the python-jss repo's `jss` folder in this folder.
+1. You need to install `munkipkg`, which is now used to do the packaging. For this, you need `git` installed on your Mac. After cloning `munkipkg`, it's easiest to create a symlink to `/usr/local/bin` so that it is in your path:
 
-Then you can do `make pkg` from the repo directory to generate an installer package.
+    ```
+    git clone https://github.com/munki/munki-pkg.git
+    chmod +x munki-pkg/munkipkg
+    sudo ln -s /path/to/munki-pkg/munkipkg /usr/local/bin/munkipkg
+    ```
+
+2. You need to clone the current `python-jss` into a folder at the same level as your `JSSImporter` folder:
+
+    ```
+    git clone https://github.com/jssimporter/python-jss.git
+    ```
+
+3. You need `pip`. There is more than one way to install pip, but this should work:
+
+    ```
+    python -m ensurepip --user
+    python -m pip install --upgrade pip --user
+    ```
+
+4. Now you can build the package. Run. `make` from the root directory of the repo. The built package will be stored in the `<repo>/pkg/jss` folder.
+
+    ```
+    cd JSSImporter
+    make
+    ```
 
 ## How JSSImporter is Installed
 
-JSSImporter is available primarily as an Apple installer package, which installs two things:
+JSSImporter is available primarily as an Apple installer package, which installs the following:
 
-- JSSImporter.py is put into /Library/AutoPkg/autopkglib so AutoPkg can "find" it.
-- python-jss, which does all of the actual API calls, is put into /Library/Application Support/JSSImporter. JSSImporter inserts this path into the first entry of its python system path so that it will use the python-jss bundled in the installer package over any other instance.
+- `JSSImporter.py` is put into `/Library/AutoPkg/autopkglib` so AutoPkg can "find" it.
+- python-jss, which does all of the actual API calls, is put into `/Library/Application Support/JSSImporter` (folder name `jss`). JSSImporter inserts this path into the first entry of its python system path so that it will use the python-jss bundled in the installer package over any other instance.
 
-In the past, python-jss was installed from the Python Packaging Index like any other python package. This is a common practice for python developers, but can cause confusion when you're only interested in running AutoPkg. This made it easier to install python requests, which was a dependency prior to the 2.0 versions of python-jss.
-
-Therefore, the decision was made to make a dedicated support folder for JSSImporter and use it for storing a copy of python-jss. Also, python-jss 2.0+ can use the system curl when python-requests is not available, so there is no need to pip install requests any longer.
+In the past, python-jss was installed from the Python Packaging Index ("pip") like any other python package. This is a common practice for python developers, but can cause confusion when you're only interested in running AutoPkg. This made it easier to install the python `requests` module. Therefore, the decision was made to make a dedicated support folder for JSSImporter and use it for storing a copy of python-jss. 
 
 This can complicate casually testing upcoming JSSImporter or python-jss releases, but fear not. Read below...
 
