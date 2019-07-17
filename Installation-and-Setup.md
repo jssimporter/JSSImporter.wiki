@@ -26,7 +26,8 @@ The user will need Create, Read, and Update privileges on the following:
 - Computer Extension Attributes
 - Smart Computer Groups
 - Static Computer Groups
-- Distribution Points (only needs "Read")
+- File Share Distribution Points (only needs "Read")
+- Cloud Distribution Points (only needs "Read")
 - Packages
 - Policies
 - Scripts
