@@ -4,7 +4,7 @@ This project began from Allister Banks' original [jss-autopkg-addon project](htt
 
 Getting Started
 ===============
-Getting your software testing workflow constructed using AutoPkg and JSSImporter can be daunting. This document will go over the various configuration and usage information you will need for success. Start with the [Installation and Setup](../Installation-and-Setup) page and work down the list. 
+Getting your software testing workflow constructed using AutoPkg and JSSImporter can be daunting. This document will go over the various configuration and usage information you will need for success. Start with the [[Installation and Setup]] page and work down the list. 
 
 See also:
 
