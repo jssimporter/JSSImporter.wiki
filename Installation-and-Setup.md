@@ -14,8 +14,8 @@ Setup
 =====
 Prior to using the JSSImporter, You will need to add some preferences to your AutoPkg preferences file:
 - The URL to your JSS
-- The username and password of an [API privileged user](see below)
-- Your [distribution points](../Configuring-Repositories)
+- The username and password of an API privileged user (see next section for more info)
+- Your [distribution points](https://github.com/jssimporter/JSSImporter/wiki/Configuring-Repositories)
 
 ## Creating an API user
 
