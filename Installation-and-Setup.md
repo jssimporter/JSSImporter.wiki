@@ -1,6 +1,6 @@
 Installation
 ============
-To install the latest production release of JSSImporter, download the latest package installer from the [Releases](../../releases) section of the JSSImporter repo. This will add the `JSSImporter.py` processor to the `/Library/AutoPkg/autopkglib` folder, and the `python-jss` package to `/Library/Application Support/JSSImporter`.
+To install the latest production release of JSSImporter, download the latest package installer from the [Releases](https://github.com/jssimporter/JSSImporter/releases) section of the JSSImporter repo. This will add the `JSSImporter.py` processor to the `/Library/AutoPkg/autopkglib` folder, and the `python-jss` package to `/Library/Application Support/JSSImporter`.
 
 ## Note
 Earlier versions of JSSImporter did not bundle `python-jss` into the package. 
