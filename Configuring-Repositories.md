@@ -91,23 +91,12 @@ that a package object can be created, with no package file uploaded due to a gli
 If things get crazy, or packages seem to be missing, just delete the package
 object with the web interface and run again.
 
+At this time we recommend the `CDP` setting for all cloud distribution point types.
+
 Required keys:
-- `type`: `JDS` (for either JCDS or JDS), or `CDP` (for a separate cloud distribution point)
+- `type`: `CDP` (for for either JCDS, JDS or a separate cloud distribution point)
 
 Your `JSS_REPOS` section should then simply look like this:
-* JCDS or JDS:
-
-    ```xml
-	<key>JSS_REPOS</key>
-	<array>
-		<dict>
-			<key>type</key>
-			<string>JDS</string>
-		</dict>
-	</array>
-    ```
-
-* CDP:
 
     ```xml
 	<key>JSS_REPOS</key>
