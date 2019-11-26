@@ -33,27 +33,27 @@ plutil -convert xml1 -o - ~/Library/Preferences/com.github.autopkg.plist
 
 ```xml
 #...Relevent snippet...
-	<key>API_PASSWORD</key>
-	<string>xyzzy</string>
-	<key>API_USERNAME</key>
-	<string>apiUser</string>
-	<key>JSS_REPOS</key>
-	<array>
-		<dict>
-			<key>name</key>
-			<string>USRepository</string>
-			<key>password</key>
-			<string>abc123</string>
-		</dict>
-		<dict>
-			<key>name</key>
-			<string>MSRepository</string>
-			<key>password</key>
-			<string>abc123</string>
-		</dict>
-	</array>
-	<key>JSS_URL</key>
-	<string>https://test.jss.private:8443</string>
+<key>API_PASSWORD</key>
+<string>xyzzy</string>
+<key>API_USERNAME</key>
+<string>apiUser</string>
+<key>JSS_REPOS</key>
+<array>
+    <dict>
+        <key>name</key>
+        <string>USRepository</string>
+        <key>password</key>
+        <string>abc123</string>
+    </dict>
+    <dict>
+        <key>name</key>
+        <string>MSRepository</string>
+        <key>password</key>
+        <string>abc123</string>
+    </dict>
+</array>
+<key>JSS_URL</key>
+<string>https://test.jss.private:8443</string>
 #...
 ```
 
@@ -97,16 +97,15 @@ Required keys:
 - `type`: `CDP` (for for either JCDS, JDS or a separate cloud distribution point)
 
 Your `JSS_REPOS` section should then simply look like this:
-
-    ```xml
-	<key>JSS_REPOS</key>
-	<array>
-		<dict>
-			<key>type</key>
-			<string>CDP</string>
-		</dict>
-	</array>
-    ```
+```xml
+<key>JSS_REPOS</key>
+<array>
+    <dict>
+        <key>type</key>
+        <string>CDP</string>
+    </dict>
+</array>
+```
 
 ## Local Repository
 
@@ -131,15 +130,15 @@ Note: Make sure you change the index number (here=`0`).
 
 Your `JSS_REPOS` section should then simply look like this:
 ```xml
-        <key>JSS_REPOS</key>
-	<array>
-		<dict>
-			<key>mount_point</key>
-			<string>/Users/Shared/JAMFdistrib</string>
-			<key>share_name</key>
-			<string>JAMFdistrib</string>
-			<key>type</key>
-			<string>Local</string>
-		</dict>
-	</array>
+<key>JSS_REPOS</key>
+<array>
+    <dict>
+        <key>mount_point</key>
+        <string>/Users/Shared/JAMFdistrib</string>
+        <key>share_name</key>
+        <string>JAMFdistrib</string>
+        <key>type</key>
+        <string>Local</string>
+    </dict>
+</array>
 ```
