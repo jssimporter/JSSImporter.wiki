@@ -1,3 +1,36 @@
+The recipe isn't doing anything when there is already a package on the server
+----
+
+Recent versions of JSSImporter do not continue if the package you are trying to upload already exists on the distribution point. This is by design, to prevent policies and smart groups being unnecessarily re-created or overwritten on scheduled AutoPkg runs when no new package exists.
+
+This behaviour is set using the `STOP_IF_NO_JSS_UPLOAD` key, set to `True` by default.
+
+If you need to override this behaviour to suit your workflow, or because an error occurred the first time the package was uploaded, then you have a number of options:
+
+1. To run an individual recipe once with the key set to `False`, run the following:
+
+```
+autopkg run -v SOME-RECIPE.jss --key STOP_IF_NO_JSS_UPLOAD=False
+````
+
+2. To run a recipe list with the key set to `False`, run the following:
+
+```
+autopkg run -v --recipe-list /path/to/RECIPE-LIST.txt --key STOP_IF_NO_JSS_UPLOAD=False 
+```
+
+3. To permanently change an individual recipe, add this to the recipe override file (or actual recipe if you are writing your own) in the `Input` dictionary:
+
+```
+    <key>STOP_IF_NO_JSS_UPLOAD</key>
+    <false/>
+```
+4. To permanently change the behaviour of all recipes, run the following command to add the key to your AutoPkg preferences:
+
+```
+defaults write /Library/Preferences/com.github.autopkg.plist STOP_IF_NO_JSS_UPLOAD -bool 0
+```
+
 I'm getting an error saying that there is no `requests` module. What do I do?
 ----
 
