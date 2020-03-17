@@ -1,4 +1,4 @@
-The recipe isn't doing anything when there is already a package on the server
+The recipe isn't creating a policy if there is already a package on the server
 ----
 
 Recent versions of JSSImporter do not continue if the package you are trying to upload already exists on the distribution point. This is by design, to prevent policies and smart groups being unnecessarily re-created or overwritten on scheduled AutoPkg runs when no new package exists.
