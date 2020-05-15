@@ -1,14 +1,16 @@
 Installation
 ============
-To install the latest production release of JSSImporter, download the latest package installer from the [Releases](https://github.com/jssimporter/JSSImporter/releases) section of the JSSImporter repo. This will add the `JSSImporter.py` processor to the `/Library/AutoPkg/autopkglib` folder, and the `python-jss` package to `/Library/Application Support/JSSImporter` or in Version 1.1.0 `/Library/AutoPkg/JSSImporter`.
+To install the latest production release of JSSImporter, download the latest package installer from the [Releases](https://github.com/jssimporter/JSSImporter/releases) section of the JSSImporter repo. This will add the `JSSImporter.py` processor to the `/Library/AutoPkg/autopkglib` folder, and the `python-jss` package to  `/Library/AutoPkg/JSSImporter`.
 
-## Note
-Earlier versions of JSSImporter did not bundle `python-jss` into the package. 
+### Notes
+* Version 1.1.0 is updated for python 3, and designed specifically to work with AutoPkg 2.0 and above, which bundles in python 3. Older versions will only work with python 2 and older versions of AutoPkg.
+* Prior to version 1.1.0, `python-jss` was installed into `/Library/Application Support/JSSImporter`.
+* Prior to version 1.0.0, JSSImporter did not bundle `python-jss` into the package. 
 
 ## Which version is right for me? 
-Due to changes in Jamf Pro since JSSImporter was developed, there have been some challenges in maintaining full functionality. You may find that different versions work best for you. It is recommended to start with the latest Pre-Release version (1.0.2b2), and then if you have problems with that to revert to 1.0.0 and then 0.5.1.
+Due to changes in Jamf Pro since JSSImporter was developed, there have been some challenges in maintaining full functionality. You may find that different versions work best for you. It is recommended to start with the latest version (1.1.0), and then if you have problems with that, to revert to 1.0.0 and then 0.5.1.
 
-A big challenge is that there is no public API for uploading packages to a Jamf Cloud Distribution Server (JCDS), so some degree of hackery has had to be employed. Version 1.0.2b2 is reported to work with JCDS, but there are occasionally issues.  Users of other Cloud Distribution Points have reported success with 0.5.1.  
+A big challenge is that there is no public API for uploading packages to a Jamf Cloud Distribution Server (JCDS), so some degree of hackery has had to be employed. Version 1.1.0 should work best with JCDS, but there are occasionally issues. 
 
 Setup
 =====
