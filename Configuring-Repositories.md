@@ -96,6 +96,14 @@ At this time we recommend the `CDP` setting for all cloud distribution point typ
 Required keys:
 - `type`: `CDP` (for for either JCDS, JDS or a separate cloud distribution point)
 
+#### Example
+
+```bash
+/usr/libexec/PlistBuddy -c "Add :JSS_REPOS array" ~/Library/Preferences/com.github.autopkg.plist
+/usr/libexec/PlistBuddy -c "Add :JSS_REPOS:0 dict" ~/Library/Preferences/com.github.autopkg.plist
+/usr/libexec/PlistBuddy -c "Add :JSS_REPOS:0:type string CDP" ~/Library/Preferences/com.github.autopkg.plist
+```
+
 Your `JSS_REPOS` section should then simply look like this:
 ```xml
 <key>JSS_REPOS</key>
