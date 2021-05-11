@@ -8,7 +8,7 @@ Getting your software testing workflow constructed using AutoPkg and JSSImporter
 
 See also:
 
-* [Jamf And AutoPkg](https://www.jamf.com/resources/videos/jamf-and-autopkg/) by Graham Pugh, JNUC, 2019.
+* [Jamf And AutoPkg](https://www.youtube.com/watch?v=-450-J4kgCk) by Graham Pugh, JNUC, 2019.
 * [Integrating AutoPkg and Casper with JSSImporter](https://www.youtube.com/watch?v=Cmk1Ya1f6MQ) by Shea Craig, MacAdmins Conference at Penn State, 2015.
 
 Best practices
