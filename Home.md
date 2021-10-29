@@ -1,3 +1,13 @@
+## Important Notice
+
+JSSImporter is in basic maintenance mode. For the time being, I will attempt to fix anything that breaks as a result of changes to the Jamf Pro Classic API, but feature requests will not be considered. If you are new to AutoPkg and considering using JSSImporter for the first time, please instead consider the [JamfUploader](https://github.com/grahampugh/jamf-upload/wiki/JamfUploader-AutoPkg-Processors) Processors instead (I maintain that project too). Before fully deprecating JSSImporter, I will provide 12 months' notice.
+
+If you wish to take over maintenance of JSSImporter (and therefore python-jss), get in touch.
+
+- _Graham Pugh, 2021-10-29_
+
+## Introduction
+
 The **JSSImporter** processor adds the ability for AutoPkg to upload packages to a Jamf Pro distribution point, and  create scripts, extension attributes, computer groups and policies in a Jamf Pro server (the server formerly known as "JSS"), allowing you to fully-automate your software **testing** workflow. 
 
 This project began from Allister Banks' original [jss-autopkg-addon project](https://github.com/arubdesu/jss-autopkg-addon), but has since diverged ~~considerably~~ completely to add greater customization options while maintaining the existing functionality. 
