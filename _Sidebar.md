@@ -1,4 +1,4 @@
-## Table of Contents
+## Important
 * [[Deprecation Notice|Home]]
 
 ## Archived Instructions
