@@ -1,4 +1,4 @@
-## Important Notice
+## Deprecation Notice
 
 JSSImporter is deprecated. For the time being, I will attempt to fix anything minor that breaks as a result of changes to the Jamf Pro Classic API, but anything complicated may not be solved. 
 
