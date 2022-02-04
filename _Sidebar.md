@@ -1,5 +1,5 @@
 ## Table of Contents
-* [[Important Notice|Home]]
+* [[Deprecation Notice|Home]]
 
 ## Archived Instructions
 ### Get started
