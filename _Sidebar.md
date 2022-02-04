@@ -1,9 +1,13 @@
-## Get started
-* [Start here!](Home)
+## Table of Contents
+* [[Important Notice|Home]]
+
+## Archived Instructions
+### Get started
+* [[Introduction]]
 * [[Installation and Setup]]
 * [[Configuring Repositories]]
 * [[FAQ]]
-## Use it
+### Use it
 * [[Basic Usage]]
 * [[Categories]]
 * [[Packages]]
@@ -13,5 +17,5 @@
 * [[Policies]]
 * [[Icons]]
 * [[Template Substitution Variables]]
-## Build it
+### Build it
 * [[Developers]]
