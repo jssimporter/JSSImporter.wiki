@@ -6,6 +6,7 @@
 * [[Introduction]]
 * [[Installation and Setup]]
 * [[Configuring Repositories]]
+* [[Uninstalling JSSImporter]]
 * [[FAQ]]
 ### Use it
 * [[Basic Usage]]
